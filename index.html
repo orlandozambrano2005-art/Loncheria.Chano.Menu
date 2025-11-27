@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lonchería Chano - Menú Digital</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar con Estilo Pizza Nova -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#home">
+                <img src="assets/img/loncheria logo.png" alt="Lonchería Chano" class="navbar-logo" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <span class="navbar-brand-text" style="display:none; align-items:center;"><i class="fas fa-utensils me-2"></i>Lonchería Chano</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto me-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tortas-sencillas">Menú</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#nosotros">Nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">Contacto</a>
+                    </li>
+                </ul>
+                <div class="navbar-actions d-flex align-items-center gap-2">
+                    <button class="btn btn-icon" id="searchToggle" aria-label="Buscar">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div class="dropdown">
+                        <button class="btn btn-icon" type="button" id="printDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" onclick="window.print(); return false;">
+                                <i class="fas fa-print me-2"></i>Imprimir / PDF
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Bar (Hidden by default) -->
+    <div class="search-bar-container" id="searchBarContainer">
+        <div class="container-fluid">
+            <input type="text" class="form-control search-input" id="searchInput" placeholder="Buscar en el menú...">
+        </div>
+    </div>
+
+    <!-- Hero Section Estilo Pizza Nova -->
+    <section id="home" class="hero-section" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('assets/img/imagen de inicio .png');">
+        <div class="hero-overlay">
+            <div class="container">
+                <div class="row min-vh-100 align-items-center">
+                    <div class="col-lg-8 text-center text-lg-start">
+                        <h1 class="hero-title">Te damos la bienvenida</h1>
+                        <p class="hero-subtitle">Para amantes de los tacos. Auténticos sabores mexicanos y precios accesibles en cada bocado.</p>
+                        <button class="btn btn-primary btn-lg cta-button" onclick="document.querySelector('.main-content').scrollIntoView({behavior: 'smooth'})">
+                            <i class="fas fa-utensils me-2"></i>Ver Menú
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container-fluid">
+            <!-- Menú Completo Title -->
+            <div class="text-center mb-5">
+                <h2 class="section-title text-gradient">Menú completo</h2>
+                <p class="section-subtitle">Explora nuestra selección de platillos</p>
+            </div>
+
+            <!-- Sticky Categories Bar -->
+            <div class="sticky-cats" id="categoriesBar">
+                <div class="categories-scroll">
+                    <a href="#tortas-sencillas" class="cat-pill active">Tortas sencillas</a>
+                    <a href="#torta-milanesa" class="cat-pill">Torta milanesa</a>
+                    <a href="#tortas-chanas" class="cat-pill">Tortas chanas</a>
+                    <a href="#tortas-combinadas" class="cat-pill">Tortas combinadas</a>
+                    <a href="#tortas-especiales" class="cat-pill">Tortas especiales</a>
+                    <a href="#sandwiches" class="cat-pill">Sándwiches</a>
+                    <a href="#sincronizadas" class="cat-pill">Sincronizadas</a>
+                    <a href="#quesadillas" class="cat-pill">Quesadillas</a>
+                    <a href="#tostadas" class="cat-pill">Tostadas</a>
+                    <a href="#hot-dogs" class="cat-pill">Hot-dogs</a>
+                    <a href="#hamburguesas" class="cat-pill">Hamburguesas</a>
+                    <a href="#burritos" class="cat-pill">Burritos</a>
+                    <a href="#tacos" class="cat-pill">Tacos</a>
+                    <a href="#tacos-dorados" class="cat-pill">Tacos dorados (especialidad)</a>
+                    <a href="#bebidas" class="cat-pill">Bebidas</a>
+                </div>
+            </div>
+
+            <!-- Menu Sections -->
+            <!-- 1. Tortas Sencillas -->
+            <section id="tortas-sencillas" class="menu-section">
+                <h2>Tortas sencillas — $30</h2>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Carnitas</h3>
+                                <p class="item-price">$30.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas sencillas.jpeg" alt="Torta sencilla" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Jamón</h3>
+                                <p class="item-price">$30.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas sencillas.jpeg" alt="Torta sencilla" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Queso Blanco</h3>
+                                <p class="item-price">$30.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas sencillas.jpeg" alt="Torta sencilla" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Queso Amarillo</h3>
+                                <p class="item-price">$30.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas sencillas.jpeg" alt="Torta sencilla" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Salchicha</h3>
+                                <p class="item-price">$30.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas sencillas.jpeg" alt="Torta sencilla" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Huevo</h3>
+                                <p class="item-price">$30.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas sencillas.jpeg" alt="Torta sencilla" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Queso de Puerco</h3>
+                                <p class="item-price">$30.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas sencillas.jpeg" alt="Torta sencilla" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Bisteck</h3>
+                                <p class="item-price">$30.00</p>
+                                <p class="item-description">Solo cebolla y cilantro</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas sencillas.jpeg" alt="Torta sencilla" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Chorizo</h3>
+                                <p class="item-price">$30.00</p>
+                                <p class="item-description">Solo cebolla y cilantro</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas sencillas.jpeg" alt="Torta sencilla" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Torta Milanesa -->
+            <section id="torta-milanesa" class="menu-section">
+                <h2>Torta milanesa — $50</h2>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Milanesa (Pollo/Res/Puerco)</h3>
+                                <p class="item-price">$50.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate, crema y lechuga</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas de milanesa.jpg" alt="Torta de milanesa" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Tortas Chanas -->
+            <section id="tortas-chanas" class="menu-section">
+                <h2>Tortas chanas — $55</h2>
+                <p class="section-subtitle">(Torta con huevo + ingrediente)</p>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Huevo con Carnitas</h3>
+                                <p class="item-price">$55.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas chanas.jpg" alt="Torta chana" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Huevo con Chorizo</h3>
+                                <p class="item-price">$55.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas chanas.jpg" alt="Torta chana" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Huevo con Salchicha</h3>
+                                <p class="item-price">$55.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas chanas.jpg" alt="Torta chana" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Huevo con Queso Blanco</h3>
+                                <p class="item-price">$55.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas chanas.jpg" alt="Torta chana" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Huevo con Queso Amarillo</h3>
+                                <p class="item-price">$55.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas chanas.jpg" alt="Torta chana" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Tortas Combinadas -->
+            <section id="tortas-combinadas" class="menu-section">
+                <h2>Tortas combinadas — $45</h2>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Chorizo con Queso Blanco</h3>
+                                <p class="item-price">$45.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas combinadas.jpg" alt="Torta combinada" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Jamón con Queso Blanco</h3>
+                                <p class="item-price">$45.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas combinadas.jpg" alt="Torta combinada" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Jamón con Carnitas</h3>
+                                <p class="item-price">$45.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas combinadas.jpg" alt="Torta combinada" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Carnitas con Queso</h3>
+                                <p class="item-price">$45.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas combinadas.jpg" alt="Torta combinada" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Salchicha con Jamón</h3>
+                                <p class="item-price">$45.00</p>
+                                <p class="item-description">Jitomate, cebolla, aguacate y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas combinadas.jpg" alt="Torta combinada" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Tortas Especiales -->
+            <section id="tortas-especiales" class="menu-section">
+                <h2>Tortas especiales — $60</h2>
+                <p class="section-subtitle">Todas con aguacate, cebolla, jitomate y crema</p>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Cubana</h3>
+                                <p class="item-price">$60.00</p>
+                                <p class="item-description">Queso amarillo, queso blanco, jamón y carnitas; catsup y mostaza</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas especiales.jpg" alt="Torta especial" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Gringa</h3>
+                                <p class="item-price">$60.00</p>
+                                <p class="item-description">Queso amarillo, queso blanco, jamón y salchicha; catsup y mostaza</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas especiales.jpg" alt="Torta especial" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Hawaiana</h3>
+                                <p class="item-price">$60.00</p>
+                                <p class="item-description">Queso amarillo, queso blanco, jamón y piña; catsup y mostaza</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas especiales.jpg" alt="Torta especial" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Texana</h3>
+                                <p class="item-price">$60.00</p>
+                                <p class="item-description">Jamón, queso blanco, tocino y salchicha</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas especiales.jpg" alt="Torta especial" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Brasileña</h3>
+                                <p class="item-price">$60.00</p>
+                                <p class="item-description">Jamón, queso blanco, piña y tocino</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas especiales.jpg" alt="Torta especial" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Chilena</h3>
+                                <p class="item-price">$60.00</p>
+                                <p class="item-description">Queso amarillo, queso blanco, carnitas y salsa</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas especiales.jpg" alt="Torta especial" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Rusa</h3>
+                                <p class="item-price">$60.00</p>
+                                <p class="item-description">Carnitas, milanesa y queso blanco</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas especiales.jpg" alt="Torta especial" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Portuguesa</h3>
+                                <p class="item-price">$60.00</p>
+                                <p class="item-description">Jamón, queso blanco, chorizo y piña</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas especiales.jpg" alt="Torta especial" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Napolitana</h3>
+                                <p class="item-price">$60.00</p>
+                                <p class="item-description">Jamón, queso blanco, queso amarillo y tocino</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas especiales.jpg" alt="Torta especial" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Francesa</h3>
+                                <p class="item-price">$60.00</p>
+                                <p class="item-description">Milanesa, jamón y queso amarillo</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas especiales.jpg" alt="Torta especial" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Argentina</h3>
+                                <p class="item-price">$60.00</p>
+                                <p class="item-description">Carnitas, milanesa y chuleta</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas especiales.jpg" alt="Torta especial" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Peruana</h3>
+                                <p class="item-price">$60.00</p>
+                                <p class="item-description">Chuleta, jamón y queso blanco</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tortas especiales.jpg" alt="Torta especial" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Sándwiches -->
+            <section id="sandwiches" class="menu-section">
+                <h2>Sándwiches — $35</h2>
+                <p class="section-subtitle">Todos con aguacate, cebolla y jitomate</p>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Carnitas</h3>
+                                <p class="item-price">$35.00</p>
+                                <p class="item-description">Pan suave con aguacate, jitomate y cebolla</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/sandwich.jpeg" alt="Sándwich" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Jamón</h3>
+                                <p class="item-price">$35.00</p>
+                                <p class="item-description">Pan suave con aguacate, jitomate y cebolla</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/sandwich.jpeg" alt="Sándwich" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Queso Blanco</h3>
+                                <p class="item-price">$35.00</p>
+                                <p class="item-description">Pan suave con aguacate, jitomate y cebolla</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/sandwich.jpeg" alt="Sándwich" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Queso Amarillo</h3>
+                                <p class="item-price">$35.00</p>
+                                <p class="item-description">Pan suave con aguacate, jitomate y cebolla</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/sandwich.jpeg" alt="Sándwich" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Queso de Puerco</h3>
+                                <p class="item-price">$35.00</p>
+                                <p class="item-description">Pan suave con aguacate, jitomate y cebolla</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/sandwich.jpeg" alt="Sándwich" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Sincronizadas -->
+            <section id="sincronizadas" class="menu-section">
+                <h2>Sincronizadas — $35</h2>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Clásicas</h3>
+                                <p class="item-price">$35.00</p>
+                                <p class="item-description">Jamón, queso amarillo y queso blanco, más lechuga, jitomate, cebolla, crema, catsup y mostaza</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/sincronizadas.jpg" alt="Sincronizada" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. Quesadillas -->
+            <section id="quesadillas" class="menu-section">
+                <h2>Quesadillas</h2>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Harina — $25</h3>
+                                <p class="item-price">$25.00</p>
+                                <p class="item-description">Queso fundido (opcional Bisteck o Chorizo: solo cebolla y cilantro)</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/quesadillas.jpg" alt="Quesadilla" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Maíz — $35</h3>
+                                <p class="item-price">$35.00</p>
+                                <p class="item-description">Queso fundido (opcional Bisteck o Chorizo: solo cebolla y cilantro)</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/quesadillas.jpg" alt="Quesadilla" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. Tostadas -->
+            <section id="tostadas" class="menu-section">
+                <h2>Tostadas — $30</h2>
+                <p class="section-subtitle">Todas con repollo, jitomate, cebolla, aguacate y crema</p>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Carnitas</h3>
+                                <p class="item-price">$30.00</p>
+                                <p class="item-description">Base crujiente con carnitas de la casa</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tostadas.jpg" alt="Tostada" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Jamón</h3>
+                                <p class="item-price">$30.00</p>
+                                <p class="item-description">Base crujiente con jamón</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tostadas.jpg" alt="Tostada" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Queso de Puerco</h3>
+                                <p class="item-price">$30.00</p>
+                                <p class="item-description">Base crujiente con queso de puerco</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tostadas.jpg" alt="Tostada" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Aguacate</h3>
+                                <p class="item-price">$30.00</p>
+                                <p class="item-description">Base crujiente con aguacate</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tostadas.jpg" alt="Tostada" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. Hot-dogs -->
+            <section id="hot-dogs" class="menu-section">
+                <h2>Hot-dogs — $25</h2>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Clásico</h3>
+                                <p class="item-price">$25.00</p>
+                                <p class="item-description">Salchicha, jitomate, cebolla, crema, catsup y mostaza</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/Hot-dogs.jpg.webp" alt="Hot dog" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 11. Hamburguesas -->
+            <section id="hamburguesas" class="menu-section">
+                <h2>Hamburguesas</h2>
+                <p class="section-subtitle">Todas con lechuga, jitomate, cebolla, crema, catsup y mostaza</p>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Sencilla — $50</h3>
+                                <p class="item-price">$50.00</p>
+                                <p class="item-description">Carne y queso amarillo</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/hamburguesa.jpeg" alt="Hamburguesa" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Hawaiana — $70</h3>
+                                <p class="item-price">$70.00</p>
+                                <p class="item-description">Carne, jamón, queso blanco, queso amarillo y piña</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/hamburguesa.jpeg" alt="Hamburguesa" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Gringa — $70</h3>
+                                <p class="item-price">$70.00</p>
+                                <p class="item-description">Carne, jamón, queso blanco, queso amarillo y salchicha</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/hamburguesa.jpeg" alt="Hamburguesa" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Oaxaqueña — $70</h3>
+                                <p class="item-price">$70.00</p>
+                                <p class="item-description">Carne, queso blanco, salchicha y tocino</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/hamburguesa.jpeg" alt="Hamburguesa" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 12. Burritos -->
+            <section id="burritos" class="menu-section">
+                <h2>Burritos — $25</h2>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Chorizo</h3>
+                                <p class="item-price">$25.00</p>
+                                <p class="item-description">Solo cebolla y cilantro</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/burritos.jpeg" alt="Burrito" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Bisteck</h3>
+                                <p class="item-price">$25.00</p>
+                                <p class="item-description">Solo cebolla y cilantro</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/burritos.jpeg" alt="Burrito" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 13. Tacos -->
+            <section id="tacos" class="menu-section">
+                <h2>Tacos</h2>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Chorizo — $17</h3>
+                                <p class="item-price">$17.00</p>
+                                <p class="item-description">Solo cebolla y cilantro</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tacos.jpg" alt="Taco" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Bisteck — $17</h3>
+                                <p class="item-price">$17.00</p>
+                                <p class="item-description">Solo cebolla y cilantro</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tacos.jpg" alt="Taco" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Carnitas — $25</h3>
+                                <p class="item-price">$25.00</p>
+                                <p class="item-description">Cebolla, cilantro, guacamole y crema</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tacos.jpg" alt="Taco" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Milanesa — $25</h3>
+                                <p class="item-price">$25.00</p>
+                                <p class="item-description">Lechuga, jitomate, cebolla, crema y aguacate</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tacos.jpg" alt="Taco" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 14. Tacos Dorados -->
+            <section id="tacos-dorados" class="menu-section">
+                <h2>Tacos Dorados — Especialidad de la Casa</h2>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Lomo - 1 Orden $70</h3>
+                                <p class="item-price">$70.00</p>
+                                <p class="item-description">5 tacos dorados rellenos de frijol; encima llevan repollo, jitomate, lomo, aguacate, cebolla, crema y salsa</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tacos dorados.png" alt="Tacos dorados" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Lomo - 1/2 Orden $50</h3>
+                                <p class="item-price">$50.00</p>
+                                <p class="item-description">3 tacos dorados rellenos de frijol; encima llevan repollo, jitomate, lomo, aguacate, cebolla, crema y salsa</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tacos dorados.png" alt="Tacos dorados" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Milanesa - 1 Orden $80</h3>
+                                <p class="item-price">$80.00</p>
+                                <p class="item-description">5 tacos dorados rellenos de frijol; encima llevan lechuga o repollo, jitomate, milanesa, aguacate, cebolla, crema y salsa</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tacos dorados.png" alt="Tacos dorados" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Milanesa - 1/2 Orden $60</h3>
+                                <p class="item-price">$60.00</p>
+                                <p class="item-description">3 tacos dorados rellenos de frijol; encima llevan lechuga o repollo, jitomate, milanesa, aguacate, cebolla, crema y salsa</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/tacos dorados.png" alt="Tacos dorados" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 15. Bebidas -->
+            <section id="bebidas" class="menu-section">
+                <h2>Bebidas</h2>
+                <p class="section-subtitle">(Precio en tablero)</p>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Refresco</h3>
+                                <p class="item-description">Consultar precio</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/refrescos.jpeg" alt="Refresco" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Agua Fresca</h3>
+                                <p class="item-description">Jamaica y horchata</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/agua fresca.jpeg" alt="Agua fresca" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Agua Ciel 600 ml</h3>
+                                <p class="item-description">Consultar precio</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/agua de 600.png" alt="Agua Ciel 600 ml" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Agua Ciel 1 lt</h3>
+                                <p class="item-description">Consultar precio</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/agua de litro.jpg" alt="Agua Ciel 1 litro" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Agua Ciel 1.5 lt</h3>
+                                <p class="item-description">Consultar precio</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/agua ciel de litro y medio.jpg" alt="Agua Ciel 1.5 litros" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="item-card">
+                            <div class="item-content">
+                                <h3 class="item-name">Jugos Embotellados</h3>
+                                <p class="item-description">Consultar precio</p>
+                            </div>
+                            <div class="item-img-container">
+                                <img src="assets/img/jugos embotellados.jpg" alt="Jugos embotellados" class="item-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📷%3C/text%3E%3C/svg%3E';">
+                                <button class="item-plus"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Sección Nuestra Historia -->
+    <section id="nosotros" class="nosotros-section py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="nosotros-content">
+                        <h2 class="section-title">Nuestra Historia</h2>
+                        <p class="lead">Desde hace años, Lonchería Chano ha estado sirviendo los mejores platillos mexicanos con ingredientes frescos y recetas tradicionales de la familia.</p>
+                        <p>Nuestro fundador, Chano, trajo consigo las técnicas y sabores auténticos de la cocina mexicana. Cada torta, cada taco y cada platillo que preparamos es un homenaje a la tradición culinaria mexicana, preparado con el amor y dedicación que nos caracteriza.</p>
+                        <p>En Lonchería Chano, creemos que la calidad de los ingredientes es fundamental. Por eso seleccionamos cuidadosamente cada producto, desde el aguacate más fresco hasta las carnitas más sabrosas, para garantizar el auténtico sabor mexicano en cada bocado.</p>
+                        <p>Nuestra especialidad son los <strong>Tacos Dorados</strong>, preparados con la receta secreta de la familia, que han hecho que Lonchería Chano sea reconocida en toda la zona.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="nosotros-img">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Lonchería Chano" class="img-fluid rounded" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Contacto -->
+    <section id="contacto" class="contacto-section py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">Contáctanos</h2>
+                    <p class="section-subtitle">Estamos aquí para servirte</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <form id="contactForm" class="contact-form">
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre completo</label>
+                            <input type="text" class="form-control" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Correo electrónico</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="telefono" class="form-label">Teléfono</label>
+                            <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="(55) 1234-5678">
+                        </div>
+                        <div class="mb-3">
+                            <label for="mensaje" class="form-label">Mensaje</label>
+                            <textarea class="form-control" id="mensaje" name="mensaje" rows="5" required placeholder="¿En qué podemos ayudarte?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-paper-plane me-2"></i>Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+                <div class="col-lg-6">
+                    <div class="contact-info">
+                        <h4>Información de Contacto</h4>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Dirección:</strong><br>
+                                Visítanos en nuestro local<br>
+                                (Dirección a actualizar)
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Teléfono:</strong><br>
+                                (55) 1234-5678
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email:</strong><br>
+                                contacto@loncheriachano.com
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Horarios:</strong><br>
+                                <ul class="list-unstyled">
+                                    <li>Jueves - Martes: 10:00 AM - 7:00 PM</li>
+                                    <li>Domingo: 10:00 AM - 4:00 PM</li>
+                                    <li>Miércoles: Cerrado</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="map-container mt-4">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d59547.853579254755!2d-101.71992862089841!3d21.122895599999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842bbf9bfc695b33%3A0xef947c63601a38cf!2sLoncheria%20chano!5e0!3m2!1ses-419!2smx!4v1762843176864!5m2!1ses-419!2smx"
+                            width="100%"
+                            height="300"
+                            style="border:0; border-radius: 12px;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Estilo Pizza Nova -->
+    <footer class="footer bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5><i class="fas fa-utensils me-2"></i>Lonchería Chano</h5>
+                    <p>Sabor auténtico mexicano en cada bocado. Tortas, tacos y más para disfrutar. Preparado con ingredientes frescos y el amor de la familia.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6>Enlaces Rápidos</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#home">Inicio</a></li>
+                        <li><a href="#tortas-sencillas">Menú</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6>Horarios de Atención</h6>
+                    <ul class="list-unstyled">
+                        <li>Jueves - Martes: 10:00 AM - 7:00 PM</li>
+                        <li>Domingo: 10:00 AM - 4:00 PM</li>
+                        <li>Miércoles: Cerrado</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h6>Especialidades</h6>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-star text-warning me-2"></i>Tacos Dorados</li>
+                        <li><i class="fas fa-star text-warning me-2"></i>Tortas Especiales</li>
+                        <li><i class="fas fa-star text-warning me-2"></i>Quesadillas</li>
+                        <li><i class="fas fa-star text-warning me-2"></i>Tostadas</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 Lonchería Chano. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Desarrollado con <i class="fas fa-heart text-danger"></i> para amantes de la comida mexicana</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="cartButton" class="cart-floating d-none" type="button" aria-label="Enviar pedido por WhatsApp">
+        <i class="fas fa-shopping-basket me-2"></i>
+        Ver pedido (<span id="cartCount">0</span>)
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
